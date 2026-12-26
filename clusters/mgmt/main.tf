@@ -15,7 +15,7 @@ resource "tls_private_key" "key" {
 
 # Resource Group
 module "resource_group" {
-  source = "app.terraform.io/mikevh/terraform-azurerm-resource-group/azurerm"
+  source = "git::https://github.com/vhco-pro/terraform-azurerm-resource-group.git?ref=v0.1.0"
 
   location    = "westeurope"
   environment = "development"
@@ -27,7 +27,7 @@ module "resource_group" {
 
 # Management AKS Cluster with ArgoCD
 module "aks_mgmt" {
-  source = "app.terraform.io/mikevh/aks/azurerm"
+  source = "git::https://github.com/vhco-pro/terraform-azurerm-aks.git?ref=v0.1.0"
 
   # Basic Configuration
   project_name    = "mgmt"
@@ -98,8 +98,7 @@ module "aks_mgmt" {
 
 module "federated_credentials" {
   for_each = { for cred in local.federated_credentials : cred.purpose => cred }
-  source   = "app.terraform.io/mikevh/federated-credentials/azurerm"
-  version  = ">=0.0.1,<1.0.0"
+  source   = "git::https://github.com/vhco-pro/terraform-azurerm-federated-credentials.git?ref=v0.1.0"
 
   base_resource_name = module.aks_mgmt.cluster_name
   oidc_issuer_url    = module.aks_mgmt.oidc_issuer_url

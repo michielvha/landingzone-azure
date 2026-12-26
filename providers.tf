@@ -13,11 +13,11 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">= 3.0" # Accept any version >= 3.0 (including 4.x, 5.x, etc.)
+      version = "~> 5.0"
     }
     azuread = {
       source  = "hashicorp/azuread"
-      version = ">= 2.0" # Accept any version >= 2.0 (including 3.x, 4.x, etc.)
+      version = "~> 3.0"
     }
   }
 }

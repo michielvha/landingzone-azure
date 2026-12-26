@@ -4,16 +4,16 @@ data "azurerm_subscription" "current" {}
 
 
 module "resource_group" {
-  source      = "app.terraform.io/mikevh/terraform-azurerm-resource-group/azurerm"
+  source      = "git::https://github.com/vhco-pro/terraform-azurerm-resource-group.git?ref=v0.1.0"
   project     = "landingzone"
   location    = "westeurope"
   environment = "production"
 }
 
 module "networking" {
-  source = "app.terraform.io/mikevh/networking/azurerm"
+  source = "git::https://github.com/vhco-pro/terraform-azurerm-networking.git?ref=v0.1.0"
 
-  resource_group = module.resource_group
+  resource_group = module.resource_group.resource_group
   environment    = module.resource_group.environment
   address_space  = ["10.224.0.0/12"] # Large address space for K8s pods/services
 

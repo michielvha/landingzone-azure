@@ -10,7 +10,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">=4.0.0,<5.0.0"
+      version = "~> 5.0"
     }
     azuread = {
       source  = "hashicorp/azuread"
@@ -18,7 +18,7 @@ terraform {
     }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = ">=2.0.0,<3.0.0"
+      version = "~> 3.0"
     }
     tls = {
       source  = "hashicorp/tls"

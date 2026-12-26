@@ -15,7 +15,7 @@ resource "tls_private_key" "key" {
 
 # Resource Group
 module "resource_group" {
-  source = "app.terraform.io/mikevh/terraform-azurerm-resource-group/azurerm"
+  source = "git::https://github.com/vhco-pro/terraform-azurerm-resource-group.git?ref=v0.1.0"
 
   location    = "westeurope"
   environment = "development"
@@ -27,7 +27,7 @@ module "resource_group" {
 
 # Workload AKS Cluster managed by ArgoCD
 module "aks_workload" {
-  source = "app.terraform.io/mikevh/aks/azurerm"
+  source = "git::https://github.com/vhco-pro/terraform-azurerm-aks.git?ref=v0.1.0"
 
   # Basic Configuration
   project_name    = "workload"
